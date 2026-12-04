@@ -255,6 +255,12 @@ status = 200
 force = true
 
 [[redirects]]
+from = "/privacy-notice"
+to = "/privacy-notice.html"
+status = 301
+force = true
+
+[[redirects]]
 from = "/*"
 to = "/index.html"
 status = 200
