@@ -195,6 +195,66 @@ status = 200
 force = true
 
 [[redirects]]
+from = "/direct-primary-care-lewis-center-ohio.html"
+to = "/direct-primary-care-lewis-center-ohio"
+status = 301
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-lewis-center-ohio"
+to = "/direct-primary-care-lewis-center-ohio.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-clintonville-ohio.html"
+to = "/direct-primary-care-clintonville-ohio"
+status = 301
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-clintonville-ohio"
+to = "/direct-primary-care-clintonville-ohio.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-north-columbus-ohio.html"
+to = "/direct-primary-care-north-columbus-ohio"
+status = 301
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-north-columbus-ohio"
+to = "/direct-primary-care-north-columbus-ohio.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-powell-ohio.html"
+to = "/direct-primary-care-powell-ohio"
+status = 301
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-powell-ohio"
+to = "/direct-primary-care-powell-ohio.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-columbus-ohio.html"
+to = "/direct-primary-care-columbus-ohio"
+status = 301
+force = true
+
+[[redirects]]
+from = "/direct-primary-care-columbus-ohio"
+to = "/direct-primary-care-columbus-ohio.html"
+status = 200
+force = true
+
+[[redirects]]
 from = "/*"
 to = "/index.html"
 status = 200
