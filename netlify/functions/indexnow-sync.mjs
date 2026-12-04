@@ -9,6 +9,9 @@ export default async function(){
  const now=new Date();
  const posts=(await listPosts()).filter(p=>["published","scheduled"].includes(p.status)&&new Date(p.date)<=now);
  const current=Object.fromEntries(posts.map(p=>[base+"/blog/"+encodeURIComponent(p.slug)+"/",p.updatedAt||p.date]));
+ const staticPaths=["/","/contact","/services","/about","/membership","/employers","/osteopathic-manipulation-worthington-ohio","/privacy-notice.html","/privacy-notice","/direct-primary-care-worthington-ohio",...["lewis-center","clintonville","north-columbus","powell","columbus"].map(s=>"/direct-primary-care-"+s+"-ohio")];
+ const deployId=process.env.DEPLOY_ID||process.env.COMMIT_REF;
+ if(deployId){for(const path of staticPaths)current[base+path]=deployId;}else{for(const [url,version] of Object.entries(previous)){if(!url.startsWith(base+"/blog/"))current[url]=version;}for(const path of staticPaths)if(!(base+path in current))current[base+path]="initial";}
  const changed=[...new Set([...Object.keys(current).filter(u=>current[u]!==previous[u]),...Object.keys(previous).filter(u=>!(u in current))])];
  if(!changed.length)return new Response("No changes");
  for(let i=0;i<changed.length;i+=1000){
