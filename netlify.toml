@@ -188,6 +188,19 @@ to = "/.netlify/functions/blog-index"
 status = 200
 force = true
 
+# Redirect legacy blog sitemap addresses to the canonical sitemap.
+[[redirects]]
+from = "/blog/sitemap_index.xml"
+to = "/sitemap.xml"
+status = 301
+force = true
+
+[[redirects]]
+from = "/blog/sitemap.xml"
+to = "/sitemap.xml"
+status = 301
+force = true
+
 [[redirects]]
 from = "/blog/*"
 to = "/.netlify/functions/blog-article"
