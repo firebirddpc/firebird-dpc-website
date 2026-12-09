@@ -273,6 +273,19 @@ to = "/privacy-notice.html"
 status = 301
 force = true
 
+# Do not return SPA HTML for unsupported agent manifests.
+[[redirects]]
+from = "/.well-known/ard.json"
+to = "/404.html"
+status = 404
+force = true
+
+[[redirects]]
+from = "/.well-known/ai-catalog.json"
+to = "/404.html"
+status = 404
+force = true
+
 [[redirects]]
 from = "/*"
 to = "/index.html"
