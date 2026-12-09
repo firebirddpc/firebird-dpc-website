@@ -222,11 +222,12 @@
       }
     </style>
   <link rel="stylesheet" href="/site-header.css">
+<style>.bg-navy .eyebrow.text-gold { color: #f0bd6a; }</style>
 </head>
   <body>
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__logo" href="/" aria-current="page" aria-label="Firebird Direct Primary Care home"><img src="/images/firebird-logo-rectangle-rising.png" alt="Firebird Direct Primary Care - Rising Above Traditional Medicine" width="1424" height="745"></a>
+    <a class="site-header__logo" href="/" aria-current="page" aria-label="Firebird Direct Primary Care home"><img src="/images/firebird-logo-rectangle-rising-480.webp" srcset="/images/firebird-logo-rectangle-rising-320.webp 320w, /images/firebird-logo-rectangle-rising-480.webp 480w, /images/firebird-logo-rectangle-rising-800.webp 800w" sizes="(max-width: 479px) 180px, 230px" fetchpriority="high" alt="Firebird Direct Primary Care - Rising Above Traditional Medicine" width="1424" height="745"></a>
     <nav class="site-header__nav" aria-label="Primary navigation">
       <a href="/" aria-current="page">Home</a><a href="/what-is-dpc">What Is DPC?</a><a href="/membership">Membership</a><a href="/services">Services</a><a href="/about">Meet the Team</a><a href="/faq">FAQ</a><a href="/blog/">Blog</a><a href="/contact">Contact</a>
     </nav>
@@ -272,7 +273,7 @@
         </div>
         <div class="firebird-oe-example">
           <h3>Hypothetical example · One adult, age 18–64</h3>
-          <a href="/images/open-enrollment-cost-comparison.webp" aria-label="View the open enrollment cost comparison chart at full size"><img src="/images/open-enrollment-cost-comparison.webp" width="1254" height="1254" alt="Hypothetical comparison: a richer insurance plan at $625 per month costs $7,500 per year in premiums. A leaner plan at $400 per month plus Firebird membership at $100 per month costs $6,000 per year in premiums and membership, a $1,500 difference before other medical expenses. Actual costs vary." style="display:block;width:100%;height:auto;border-radius:.5rem" /></a>
+          <a href="/images/open-enrollment-cost-comparison.webp" aria-label="View the open enrollment cost comparison chart at full size"><img src="/images/open-enrollment-cost-comparison-640.webp" srcset="/images/open-enrollment-cost-comparison-640.webp 640w, /images/open-enrollment-cost-comparison-960.webp 960w, /images/open-enrollment-cost-comparison-1248.webp 1248w" sizes="(max-width: 760px) 85vw, 600px" loading="lazy" decoding="async" width="1254" height="1254" alt="Hypothetical comparison: a richer insurance plan at $625 per month costs $7,500 per year in premiums. A leaner plan at $400 per month plus Firebird membership at $100 per month costs $6,000 per year in premiums and membership, a $1,500 difference before other medical expenses. Actual costs vary." style="display:block;width:100%;height:auto;border-radius:.5rem" /></a>
           <p class="firebird-oe-note">Illustrative example, not insurance quotes. The $6,000 annual figure includes insurance premiums and Firebird membership; the $7,500 figure includes insurance premiums only. The $1,500 difference is before deductibles, copays, prescriptions, and other medical costs. No primary care copays applies to services included in your Firebird membership.</p>
           <p class="firebird-oe-note">Compare your actual premium after any subsidy or employer contribution, deductible, out-of-pocket maximum, prescriptions, and provider network. A lower premium may come with higher costs when you need care. Consider both an ordinary year and a high-cost year; savings are not guaranteed.</p>
           <p class="firebird-oe-note"><strong>DPC is not insurance.</strong> Membership does not cover hospitalization, emergency care, specialists, or other services outside the membership. Labs, imaging, medications, and selected procedures may cost extra. Keep appropriate major medical coverage; an insurance agent can help you compare plans.</p>
@@ -285,7 +286,7 @@
         <p class="eyebrow">Inside the practice</p>
         <h2>A Welcoming Space for Personal Care</h2>
         <div class="firebird-practice-gallery-grid">
-          <img src="/images/dr-hagen-profile-camera-removed.png" alt="Dr. Mark Hagen beside the Firebird Direct Primary Care sign" loading="lazy" />
+          <img src="/images/dr-hagen-profile-640.webp" srcset="/images/dr-hagen-profile-640.webp 640w, /images/dr-hagen-profile-960.webp 960w, /images/dr-hagen-profile-1056.webp 1056w" sizes="(max-width: 800px) 90vw, 440px" decoding="async" alt="Dr. Mark Hagen beside the Firebird Direct Primary Care sign" loading="lazy" />
           <img src="/images/doctor-office.webp" alt="Dr. Mark Hagen in his office at Firebird Direct Primary Care" loading="lazy" />
           <img src="/images/exam-room.webp" alt="Dr. Mark Hagen in a Firebird Direct Primary Care exam room" loading="lazy" />
         </div>
@@ -382,7 +383,9 @@
 
           const headerLogo = document.querySelector("#root header img");
           if (headerLogo) {
-            headerLogo.src = "/images/firebird-logo-rectangle-rising.png";
+            headerLogo.srcset = "/images/firebird-logo-rectangle-rising-320.webp 320w, /images/firebird-logo-rectangle-rising-480.webp 480w, /images/firebird-logo-rectangle-rising-800.webp 800w";
+            headerLogo.sizes = "(max-width: 479px) 180px, 230px";
+            headerLogo.src = "/images/firebird-logo-rectangle-rising-480.webp";
             headerLogo.alt = "Firebird Direct Primary Care - Rising Above Traditional Medicine";
           }
 
@@ -467,7 +470,7 @@
           physicianSection.innerHTML = `
             <div class="container-page">
               <article class="firebird-team-card" aria-labelledby="mark-hagen-heading">
-                <img src="/images/dr-hagen-profile-camera-removed.png" alt="Dr. Mark Hagen, physician at Firebird Direct Primary Care" loading="lazy" />
+                <img src="/images/dr-hagen-profile-640.webp" srcset="/images/dr-hagen-profile-640.webp 640w, /images/dr-hagen-profile-960.webp 960w, /images/dr-hagen-profile-1056.webp 1056w" sizes="(max-width: 800px) 90vw, 440px" decoding="async" alt="Dr. Mark Hagen, physician at Firebird Direct Primary Care" loading="lazy" />
                 <div>
                   <p class="eyebrow">Meet the care team</p>
                   <h2 id="mark-hagen-heading">Dr. Mark Hagen, DO</h2>
