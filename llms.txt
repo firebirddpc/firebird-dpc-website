@@ -1,0 +1,17 @@
+# Firebird Direct Primary Care
+
+> Physician-led membership-based family medicine in Worthington, Ohio. Direct primary care is not insurance.
+
+## Public practice information
+
+- [Home](https://firebirddpc.com/): Practice overview.
+- [What is DPC?](https://firebirddpc.com/what-is-dpc): Membership model.
+- [Membership](https://firebirddpc.com/membership): Current pricing and included care.
+- [Services](https://firebirddpc.com/services): Primary care services.
+- [Meet the team](https://firebirddpc.com/about): Physician and practice information.
+- [FAQ](https://firebirddpc.com/faq): Common questions.
+- [Contact](https://firebirddpc.com/contact): Public contact options.
+- [Meet and greet](https://firebirddpc.com/meet-and-greet.html): Introductory appointment information.
+- [Blog](https://firebirddpc.com/blog/): Educational articles.
+- [Website privacy](https://firebirddpc.com/website-privacy.html): Website privacy information.
+- [Notice of privacy practices](https://firebirddpc.com/privacy-notice.html): Practice privacy notice.
