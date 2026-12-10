@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const template = readFileSync(join(root, 'scripts/site-header.html'), 'utf8').trim();
-const routes = { 'index.html': '/', 'dpc-crawlable.html': '/what-is-dpc', 'what-is-dpc.html': '/what-is-dpc', 'membership-crawlable.html': '/membership', 'services-crawlable.html': '/services', 'about-crawlable.html': '/about', 'faq-crawlable.html': '/faq', 'contact-crawlable.html': '/contact' };
+const routes = { 'index.html': '/', 'employers-crawlable.html': '/employers', 'dpc-crawlable.html': '/what-is-dpc', 'what-is-dpc.html': '/what-is-dpc', 'membership-crawlable.html': '/membership', 'services-crawlable.html': '/services', 'about-crawlable.html': '/about', 'faq-crawlable.html': '/faq', 'contact-crawlable.html': '/contact' };
 const paths = [
   ...readdirSync(root).filter(p => p.endsWith('.html')),
   'blog/index.html', 'blog/article.html',

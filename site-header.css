@@ -16,7 +16,7 @@
 .site-header__mobile { display: none; }
 /* The static shared header renders before React starts, avoiding a header swap. */
 #root > header { display: none !important; }
-@media (max-width: 1279px) {
+@media (max-width: 1399px) {
   .site-header__inner { padding: 0 24px; gap: 16px; }
   .site-header__logo { flex: 0 1 230px; }
   .site-header__nav, .site-header__actions > a:first-child { display: none; }
