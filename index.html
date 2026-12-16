@@ -23,7 +23,7 @@
       {"@type":"WebSite","@id":"https://firebirddpc.com/#website","url":"https://firebirddpc.com/","name":"Firebird Direct Primary Care","publisher":{"@id":"https://firebirddpc.com/#practice"}}
     ]}
     </script>
-    <script type="module" crossorigin src="/assets/index-firebird-patient-intro-20261216-v3.js"></script>
+    <script type="module" crossorigin src="/assets/index-firebird-patient-intro-20261216-v4.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-c8u2kb5d.css">
     <style>
       .firebird-open-enrollment { padding: clamp(2.5rem, 5vw, 4.5rem) 1.25rem; background: #fffaf2; color: #123044; border-block: 1px solid #e6d9c6; }
@@ -244,6 +244,30 @@
 .firebird-home-faq summary { color:#123044; font-weight:700; cursor:pointer; }
 .firebird-home-faq details p { line-height:1.7; margin-top:.6rem; }
 @media (max-width: 800px) { .firebird-intro-grid { grid-template-columns:1fr; } .firebird-review-panel { flex-direction:column;align-items:flex-start;gap:1rem; } }
+/* Match the standard .section-pad gutters on phone and tablet layouts. */
+@media (max-width: 1023px) { .firebird-intro, .firebird-review-section { padding-inline:1.5rem; } }
+@media (max-width: 639px) { .firebird-intro, .firebird-review-section { padding-inline:1.25rem; } }
+
+/* Compact, patient-first homepage layout on phones. Desktop keeps its original arrangement. */
+@media (max-width: 767px) {
+  .firebird-home-hero { padding-top:1.5rem; padding-bottom:1.75rem; }
+  .firebird-hero-copy .eyebrow { line-height:1.4; }
+  .firebird-hero-copy h1 { font-size:clamp(1.75rem,7.5vw,2.3rem); line-height:1.12; margin-top:.7rem; }
+  .firebird-hero-copy .body-large { font-size:1rem; line-height:1.5; margin-top:.75rem; }
+  .firebird-hero-cta { flex-direction:column; gap:.5rem; margin-top:1rem; }
+  .firebird-hero-cta a { width:100%; min-height:44px; padding:.65rem .8rem; text-align:center; }
+  .firebird-intro { padding-top:1.75rem; padding-bottom:1.75rem; }
+  .firebird-intro-grid.firebird-intro-compact { grid-template-columns:minmax(0,1fr); gap:.85rem; }
+  .firebird-intro-compact .h2 { font-size:clamp(1.55rem,6.2vw,2rem); line-height:1.15; margin-top:.5rem; }
+  .firebird-intro-compact .body-large { font-size:1rem; line-height:1.5; margin-top:.55rem; }
+  .firebird-intro-mobile-actions { display:grid; gap:.6rem; }
+  .firebird-intro-mobile-actions a { width:100%; text-align:center; min-height:44px; }
+  .firebird-intro .firebird-video-start-icon { width:3rem; height:3rem; }
+  .firebird-intro .firebird-video-start-icon:after { border-top-width:10px; border-bottom-width:10px; border-left-width:15px; }
+  .firebird-mobile-portrait-section { padding:1.5rem 1.25rem; background:#fffaf4; }
+  .firebird-mobile-portrait-section .firebird-hero-portrait img { height:clamp(235px,85vw,340px); width:100%; object-fit:cover; object-position:center 26%; }
+}
+@media (min-width:640px) and (max-width:767px) { .firebird-mobile-portrait-section { padding-inline:1.5rem; } }
 </style>
 </head>
   <body>
