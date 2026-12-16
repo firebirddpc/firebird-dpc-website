@@ -12,39 +12,63 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://firebirddpc.com/meet-and-greet.html" />
     <link rel="stylesheet" href="/blog.css" />
-    <style>
-      .meeting-main { min-height: 50vh; padding: clamp(1.5rem, 3vw, 2.5rem) 0 3rem; }
-      .meeting-card { max-width: 880px; padding: clamp(1.5rem, 3vw, 2.5rem); background: white; border: 1px solid #e7ddd0; border-radius: .8rem; box-shadow: 0 14px 36px rgba(18,48,68,.08); }
-      .meeting-card h1 { margin: 0; font: 700 clamp(2rem, 3.5vw, 3.1rem)/1.12 Georgia, serif; }
-      .meeting-card > p { max-width: 680px; color: #536875; font-size: 1.05rem; line-height: 1.55; }
-      .meeting-expect { background:#f8f3eb;border-radius:.6rem;padding:1.2rem 1.5rem;margin:1.5rem 0; } .meeting-expect h2{margin:0 0 .6rem;color:#123044;font-size:1.3rem} .meeting-expect ul{padding-left:1.25rem;line-height:1.7} .meeting-expect p{margin:.75rem 0 0;color:#536875;line-height:1.6} .meeting-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
-      .meeting-actions a { padding: .9rem 1.2rem; color: white; background: #c7623c; border-radius: .45rem; font-weight: 800; text-decoration: none; }
-      .meeting-actions a:last-child { color: #123044; background: #f1e6d7; }
-      .meeting-actions a:focus-visible { outline: 3px solid #123044; outline-offset: 4px; }
-      @media (max-width: 600px) {
-        .blog-header__inner { gap: 0.75rem; }
-        .blog-nav {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.15rem 0.75rem;
-          overflow: visible;
-          padding-bottom: 0;
-        }
-        .blog-nav a { display: block; padding: 0.4rem 0; line-height: 1.35; }
-        .meeting-main { padding: 1rem 0 2rem; }
-        .meeting-card { padding: 1.25rem; }
-        .meeting-card h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); line-height: 1.13; overflow-wrap: break-word; }
-        .meeting-card > p { font-size: 1rem; }
-        .meeting-actions { flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
-        .meeting-actions a { text-align: center; }
-      }
-    </style>
   <link rel="stylesheet" href="/site-header.css">
 <link rel="stylesheet" href="/site-theme.css">
 <link rel="stylesheet" href="/firebird-video.css">
 <script src="/firebird-video.js" defer></script>
+    <style>
+      /* Meet & Greet only: prioritize booking, with the video alongside on desktop. */
+      .site-interior .meeting-main { min-height: 50vh; padding: clamp(1.5rem,3vw,2.75rem) 0 2.5rem; background:#fff; }
+      .meeting-main .blog-shell { width:min(1200px,calc(100% - 3rem)); }
+      .meeting-card { color:#123044; }
+      .meeting-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,3.5vw,3.5rem); padding:clamp(1.75rem,3vw,2.75rem); background:#fff8ed; border:1px solid #e7ddd0; border-radius:.8rem; }
+      .meeting-copy,.meeting-card .firebird-patient-video-block { min-width:0; }
+      .meeting-copy .blog-eyebrow { margin:0 0 .6rem; color:#ba2825; font-size:.78rem; letter-spacing:.11em; line-height:1.4; }
+      .meeting-card h1 { margin:0; color:#123044; font:700 clamp(2.15rem,3.4vw,3.15rem)/1.12 Inter,ui-sans-serif,system-ui,sans-serif; letter-spacing:-.025em; }
+      .meeting-card h1 span { display:block; margin-top:.5rem; font-size:.64em; line-height:1.2; letter-spacing:-.015em; }
+      .site-interior .meeting-card .meeting-lead { margin:1rem 0; color:#485d6b; font-size:1.05rem; line-height:1.55; }
+      .meeting-actions { display:grid; gap:.65rem; margin:1.25rem 0 0; }
+      .meeting-actions a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:.75rem 1rem; border:1px solid #c22626; color:#fff; background:#c22626; border-radius:.4rem; font-weight:700; line-height:1.35; text-decoration:none; text-align:center; }
+      .meeting-actions a:hover { background:#a82320; border-color:#a82320; }
+      .meeting-actions a:last-child { color:#123044; background:#fff; border-color:#c8d0d4; }
+      .meeting-actions a:last-child:hover { color:#a82320; border-color:#a82320; }
+      .meeting-actions a:focus-visible { outline:3px solid #123044; outline-offset:3px; }
+      .site-interior .meeting-card .meeting-reassurance { color:#485d6b; font-size:.9rem; line-height:1.5; margin:.75rem 0 0; text-align:center; }
+      .meeting-card .firebird-patient-video-block { margin:0; max-width:none; }
+      .meeting-card .firebird-patient-video-block h2 { margin:0 0 .75rem; font-size:clamp(1.25rem,2vw,1.65rem); }
+      .meeting-expect { background:#f8f3eb; border-radius:.6rem; padding:1.35rem 1.6rem; margin:1.75rem 0; }
+      .meeting-expect h2,.meeting-bottom h2 { margin:0 0 .65rem; color:#123044; font-size:1.5rem; }
+      .meeting-expect ul { padding-left:1.25rem; margin:.5rem 0; line-height:1.65; }
+      .meeting-expect li { margin:.3rem 0; }
+      .meeting-expect p { margin:.75rem 0 0; color:#485d6b; }
+      .meeting-bottom { text-align:center; margin:1.8rem auto 0; max-width:760px; }
+      .meeting-bottom .meeting-actions { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1rem; }
+      .meeting-bottom p { margin:1rem 0 0; color:#485d6b; }
+      @media(max-width:859px) {
+        .meeting-hero { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+      }
+      @media(max-width:600px) {
+        .meeting-page .site-header__inner { padding-block:6px; }
+        .meeting-page .site-header__logo img { max-height:64px; }
+        .site-interior .meeting-main { padding:1rem 0 2rem; }
+        .meeting-main .blog-shell { width:calc(100% - 40px); }
+        .meeting-hero { padding:0; border:0; border-radius:0; background:#fff; gap:1.25rem; }
+        .meeting-card h1 { font-size:clamp(1.9rem,7vw,2.4rem); }
+        .meeting-card h1 span { margin-top:.3rem; font-size:.72em; }
+        .meeting-copy .blog-eyebrow { font-size:.72rem; margin-bottom:.45rem; }
+        .site-interior .meeting-card .meeting-lead { font-size:1rem; line-height:1.5; margin:.65rem 0 .85rem; }
+        .meeting-actions { margin-top:.85rem; gap:.6rem; }
+        .meeting-actions a { padding:.7rem .5rem; font-size:.96rem; }
+        .site-interior .meeting-card .meeting-reassurance { margin:.55rem 0 0; }
+        .meeting-card .firebird-patient-video-block h2 { font-size:1.25rem; margin-bottom:.6rem; }
+        .meeting-expect { margin:1.5rem 0; padding:1rem; }
+        .meeting-expect h2,.meeting-bottom h2 { font-size:1.35rem; }
+        .meeting-bottom { margin:1.5rem auto 0; }
+        .meeting-bottom .meeting-actions { grid-template-columns:minmax(0,1fr); }
+      }
+    </style>
 </head>
-  <body class="site-interior">
+  <body class="site-interior meeting-page">
     <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__logo" href="/" aria-label="Firebird Direct Primary Care home"><img src="/images/firebird-logo-rectangle-rising.png" alt="Firebird Direct Primary Care - Rising Above Traditional Medicine" width="1424" height="745"></a>
@@ -60,11 +84,19 @@
 </header>
     <main class="meeting-main">
       <div class="blog-shell">
-        <section class="meeting-card">
-          <p class="blog-eyebrow">Questions before joining?</p>
-          <h1>Meet Dr. Hagen — Free 15-Minute Meet &amp; Greet</h1>
-          <p>Have questions about Firebird Direct Primary Care? Choose a free 15-minute virtual or in-office conversation with Dr. Mark Hagen, DO, to see whether membership is right for you. There is no obligation to enroll.</p>
-          <div class="meeting-expect"><h2>What to expect</h2><ul><li>Get to know your potential physician.</li><li>Ask questions about membership, access, pricing and how Firebird works alongside insurance.</li><li>Discuss whether the practice is a good fit for you or your family.</li></ul><p>This is an opportunity to learn about Firebird, not a medical appointment. You do not need to enroll beforehand.</p></div><div class="firebird-patient-video-block">
+        <div class="meeting-card">
+          <section class="meeting-hero" aria-labelledby="meeting-title">
+            <div class="meeting-copy" id="schedule">
+              <p class="blog-eyebrow">Let's get to know each other</p>
+              <h1 id="meeting-title">Meet Dr. Hagen <span>Free 15-Minute Meet &amp; Greet</span></h1>
+              <p class="meeting-lead">Get to know Dr. Mark Hagen, DO, ask questions, and see whether Firebird is right for you and your family.</p>
+              <div class="meeting-actions">
+                  <a href="https://calendly.com/firebirddpc/dr-hagen-in-person-meet-and-greet" target="_blank" rel="noreferrer">Schedule an In-Office Meet &amp; Greet</a>
+                  <a href="https://calendly.com/firebirddpc/dr-hagen-meet-and-greet" target="_blank" rel="noreferrer">Schedule a Virtual Meet &amp; Greet</a>
+                </div>
+              <p class="meeting-reassurance">Free · No obligation to enroll</p>
+            </div>
+            <div class="firebird-patient-video-block">
   <h2>What to Expect at Your Free Meet and Greet</h2>
   <div class="firebird-patient-video-player">
     <video id="firebird-meetandgreet-video" controls preload="none" playsinline poster="/images/firebird-dpc-meetandgreet.webp" width="1280" height="720" aria-label="What to Expect at Your Free Meet and Greet"><source src="/videos/firebird-dpc-meetandgreet.mp4" type="video/mp4">Your browser does not support embedded video. <a href="/videos/firebird-dpc-meetandgreet.mp4">Download the video</a>.</video>
@@ -72,12 +104,18 @@
   </div>
   <p class="firebird-video-meta">52 seconds · Includes on-screen captions</p>
   
-</div><div class="meeting-actions">
-            <a href="https://calendly.com/firebirddpc/dr-hagen-meet-and-greet" target="_blank" rel="noreferrer">Schedule a virtual meeting</a>
-            <a href="https://calendly.com/firebirddpc/dr-hagen-in-person-meet-and-greet" target="_blank" rel="noreferrer">Schedule an in-office meeting</a>
-          </div>
-          <p><a href="/membership">Review membership pricing</a> or <a href="/direct-primary-care-worthington-ohio">learn more about Direct Primary Care in Worthington, Ohio</a>.</p>
-        </section>
+</div>
+          </section>
+          <div class="meeting-expect"><h2>What to expect</h2><ul><li>Get to know your potential physician.</li><li>Ask questions about membership, access, pricing and how Firebird's direct-pay membership works alongside insurance.</li><li>Discuss whether the practice is a good fit for you or your family.</li></ul><p>This is an opportunity to learn about Firebird, not a medical appointment. You do not need to enroll beforehand.</p></div>
+          <section class="meeting-bottom" aria-labelledby="meeting-ready">
+            <h2 id="meeting-ready">Ready to meet Dr. Hagen?</h2>
+            <div class="meeting-actions">
+                  <a href="https://calendly.com/firebirddpc/dr-hagen-in-person-meet-and-greet" target="_blank" rel="noreferrer">Schedule an In-Office Meet &amp; Greet</a>
+                  <a href="https://calendly.com/firebirddpc/dr-hagen-meet-and-greet" target="_blank" rel="noreferrer">Schedule a Virtual Meet &amp; Greet</a>
+                </div>
+            <p><a href="/membership">Review membership pricing</a> or <a href="/direct-primary-care-worthington-ohio">learn more about Direct Primary Care in Worthington, Ohio</a>.</p>
+          </section>
+        </div>
       </div>
     </main>
     <footer class="blog-footer">
