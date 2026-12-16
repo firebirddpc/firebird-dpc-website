@@ -51,3 +51,11 @@
  .firebird-home-actions > a:last-child { color:#123044;background:#fff;border-color:rgba(18,48,68,.2); }
  .firebird-home-actions > a:last-child:hover { color:#c72b28;background:#fff; }
 }
+
+/* Smaller sticky header on phones leaves more space for the page content. */
+@media (max-width:767px) {
+  .site-header__inner { min-height:0; padding-block:8px; }
+  .site-header__logo img { max-height:74px; }
+  .site-header .site-header__button { min-height:44px; }
+  .site-header__mobile nav { max-height:calc(100dvh - 94px); }
+}
