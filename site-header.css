@@ -34,3 +34,20 @@
   .site-header__mobile summary > span:last-child { display: none; }
   .site-header__mobile summary { min-width: 44px; font-size: 20px; }
 }
+
+/* Visible desktop navigation at common laptop and desktop widths. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+ .site-header__inner { display:grid; grid-template-columns: 1fr auto; gap:4px 18px; padding:8px 24px 12px; }
+ .site-header__logo { width:200px; }
+ .site-header__logo img { max-height:86px; }
+ .site-header__actions > a:first-child { display:inline-flex; }
+ .site-header__actions { grid-column:2; grid-row:1; }
+ .site-header__nav { display:flex; grid-column:1/-1; grid-row:2; justify-content:center; gap:clamp(12px,1.6vw,22px); flex-wrap:wrap; }
+ .site-header__mobile { display:none; }
+}
+@media (min-width: 1024px) {
+ .firebird-home-actions > a:first-child { color:#fff;background:#c72b28;border-color:#c72b28; }
+ .firebird-home-actions > a:first-child:hover { color:#fff;background:#a82320; }
+ .firebird-home-actions > a:last-child { color:#123044;background:#fff;border-color:rgba(18,48,68,.2); }
+ .firebird-home-actions > a:last-child:hover { color:#c72b28;background:#fff; }
+}

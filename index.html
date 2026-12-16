@@ -23,7 +23,7 @@
       {"@type":"WebSite","@id":"https://firebirddpc.com/#website","url":"https://firebirddpc.com/","name":"Firebird Direct Primary Care","publisher":{"@id":"https://firebirddpc.com/#practice"}}
     ]}
     </script>
-    <script type="module" crossorigin src="/assets/index-dikjnlja.js"></script>
+    <script type="module" crossorigin src="/assets/index-firebird-patient-intro-20261216.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-c8u2kb5d.css">
     <style>
       .firebird-open-enrollment { padding: clamp(2.5rem, 5vw, 4.5rem) 1.25rem; background: #fffaf2; color: #123044; border-block: 1px solid #e6d9c6; }
@@ -222,7 +222,21 @@
       }
     </style>
   <link rel="stylesheet" href="/site-header.css">
-<style>.bg-navy .eyebrow.text-gold { color: #f0bd6a; }</style>
+<style>
+.bg-navy .eyebrow.text-gold { color: #f0bd6a; }
+.firebird-intro { padding: clamp(2.75rem,5vw,5rem) 0; background: #fff; color: #123044; }
+.firebird-intro-grid { display:grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items:center; gap:clamp(1.5rem,4vw,3rem); }
+.firebird-intro-video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius: .75rem; background:#123044; box-shadow:0 12px 30px rgba(18,48,68,.13); }
+.firebird-review-section { padding:clamp(2rem,4vw,3rem) 0; background:#fffaf2; }
+.firebird-review-panel { display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.firebird-review-panel .button-secondary { flex-shrink:0; }
+.firebird-home-faq { max-width: 920px; border:1px solid #d8dfe2; border-radius:.75rem; overflow:hidden; }
+.firebird-home-faq details { padding:1rem 1.25rem; border-bottom:1px solid #d8dfe2; }
+.firebird-home-faq details:last-child { border:0; }
+.firebird-home-faq summary { color:#123044; font-weight:700; cursor:pointer; }
+.firebird-home-faq details p { line-height:1.7; margin-top:.6rem; }
+@media (max-width: 800px) { .firebird-intro-grid { grid-template-columns:1fr; } .firebird-review-panel { flex-direction:column;align-items:flex-start;gap:1rem; } }
+</style>
 </head>
   <body>
 <header class="site-header">
@@ -231,7 +245,7 @@
     <nav class="site-header__nav" aria-label="Primary navigation">
       <a href="/" aria-current="page">Home</a><a href="/what-is-dpc">What Is DPC?</a><a href="/membership">Membership</a><a href="/services">Services</a><a href="/employers">Employers</a><a href="/about">Meet the Team</a><a href="/faq">FAQ</a><a href="/blog/">Blog</a><a href="/contact">Contact</a>
     </nav>
-    <div class="site-header__actions"><a class="site-header__button" href="/meet-and-greet.html">Meet &amp; Greet</a><a class="site-header__button site-header__button--primary" href="https://firebirddirectprimarycare.atlas.md/enrollment/index.html?account=aU1HpP3oGYg54RXCEjlJ" target="_blank" rel="noreferrer">Enroll Now</a></div>
+    <div class="site-header__actions firebird-home-actions"><a class="site-header__button" href="/meet-and-greet.html">Meet &amp; Greet</a><a class="site-header__button site-header__button--primary" href="https://firebirddirectprimarycare.atlas.md/enrollment/index.html?account=aU1HpP3oGYg54RXCEjlJ" target="_blank" rel="noreferrer">Enroll Now</a></div>
     <details class="site-header__mobile">
       <summary aria-label="Toggle navigation menu"><span aria-hidden="true">☰</span><span>Menu</span></summary>
       <nav aria-label="Mobile navigation"><a href="/" aria-current="page">Home</a><a href="/what-is-dpc">What Is DPC?</a><a href="/membership">Membership</a><a href="/services">Services</a><a href="/employers">Employers</a><a href="/about">Meet the Team</a><a href="/faq">FAQ</a><a href="/blog/">Blog</a><a href="/contact">Contact</a><a href="/meet-and-greet.html">Meet &amp; Greet</a></nav>
@@ -546,7 +560,10 @@
           const hero = document.querySelector("#root main section");
           if (!hero || document.getElementById("open-enrollment")) return;
           const template = document.getElementById("firebird-oe-template");
-          hero.after(template.content.cloneNode(true));
+          const main = document.querySelector("#root main");
+          if (!main?.querySelector("#meet-dr-hagen")) return;
+          const last = [...main.querySelectorAll(":scope > section")].at(-1);
+          if (last) last.before(template.content.cloneNode(true));
         };
         const placeGallery = () => {
           const footer = document.querySelector("#root footer");
