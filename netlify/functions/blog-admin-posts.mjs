@@ -2,7 +2,7 @@ import{connectLambda}from"@netlify/blobs";import{requireEditor}from"./_blog-auth
 export async function handler(e){connectLambda(e);const a=await requireEditor(e);if(a.response)return a.response;const s=postStore();if(e.httpMethod==="GET"){const posts=await listPosts(),now=new Date();for(const p of posts){let changed=false;if((p.status==="draft"||p.status==="scheduled")&&new Date(p.date)>now&&/T00:00:00(?:\.000)?Z$/.test(p.date)){p.date=parseEasternPublishDate(p.date.slice(0,10)+"T07:00:00");changed=true}if(p.status==="draft"&&new Date(p.date)>now){p.status="scheduled";changed=true}if(changed){p.updatedAt=new Date().toISOString();await s.setJSON(p.id,p)}}return json(200,posts)}if(e.httpMethod==="DELETE"){const id=e.queryStringParameters?.id;if(!id)return text(400,"Post ID is required.");await s.delete(id);return json(200,{deleted:id})}if(!["POST","PUT"].includes(e.httpMethod))return text(405,"Method not allowed");try{const i=JSON.parse(e.body||"{}");if(e.httpMethod==="POST"&&Object.hasOwn(i,"bulk"))return await bulkSchedule(i);const old=i.id?await s.get(i.id,{type:"json"}):null;if(e.httpMethod==="PUT"&&!old)return text(404,"Post not found.");const p=normalizePost(i,old||{});if((await listPosts()).some(x=>x.slug===p.slug&&x.id!==p.id))return text(409,"That URL name is already in use.");await s.setJSON(p.id,p);return json(e.httpMethod==="POST"?201:200,p)}catch(x){return text(400,x.message||"Invalid post.")}}
 
 import { createHash } from "node:crypto";
-import { getStore } from "@netlify/blobs";
+
 
 const samePost = (a,b) => ["title","slug","description","author","date","status","featuredImage","imageAlt","body"].every(k => (a[k] ?? "") === (b[k] ?? ""));
 const dayET = d => new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(d));
@@ -18,7 +18,6 @@ async function bulkSchedule(input) {
       typeof item.date !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00$/.test(item.date) ||
       !["title","slug","description","body","author"].every(k => typeof item[k] === "string" && item[k].trim()))
       return text(400,"Each post needs a title, URL name, summary, author, article, future Eastern date/time and scheduled status.");
-    const [ymd,hm] = item.date.split("T");
     const dt = new Date(item.date + "Z");
     if (!Number.isFinite(dt.getTime()) || dt.toISOString().slice(0,19) !== item.date)
       return text(400,"Invalid date: " + item.date);
@@ -30,11 +29,12 @@ async function bulkSchedule(input) {
     normalized.id = "bulk-" + createHash("sha256").update(normalized.slug).digest("hex");
     candidates.push(normalized);
   }
-  const strong = getStore({name:"firebird-blog-posts",consistency:"strong"});
-  const keys = await strong.list();
+  // Use the existing configured store; this site’s runtime lacks an uncached edge URL.
+  const storage = postStore();
+  const keys = await storage.list();
   const existing = [];
   for (let i=0;i<keys.blobs.length;i+=12) {
-    const chunk = await Promise.all(keys.blobs.slice(i,i+12).map(b => strong.get(b.key,{type:"json"})));
+    const chunk = await Promise.all(keys.blobs.slice(i,i+12).map(b => storage.get(b.key,{type:"json"})));
     existing.push(...chunk.filter(Boolean));
   }
   const plan=[];
@@ -55,9 +55,9 @@ async function bulkSchedule(input) {
   // Deterministic keys and atomic creation protect retries from overwriting prior posts.
   for (let i=0;i<pending.length;i+=6) {
     const results=await Promise.all(pending.slice(i,i+6).map(async ({p})=>{
-      const result=await strong.setJSON(p.id,p,{onlyIfNew:true});
+      const result=await storage.setJSON(p.id,p,{onlyIfNew:true});
       if(result.modified) return true;
-      const prior=await strong.get(p.id,{type:"json"});
+      const prior=await storage.get(p.id,{type:"json"});
       if(prior && samePost(prior,p)) return false;
       throw Error("A conflicting post already exists: " + p.slug);
     }));
