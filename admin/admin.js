@@ -330,7 +330,8 @@ function setupBulkImport() {
   panel.hidden = true;
   panel.innerHTML = `<h2>Import scheduled posts</h2>
     <p>Select a JSON file containing future posts. Preview checks URLs and dates without saving. Exact existing posts are skipped; conflicts stop the import. Only scheduled posts are accepted.</p>
-    <label>Post JSON file <input id="bulk-import-file" type="file" accept=".json,application/json"></label>\n    <label>Or paste post JSON <textarea id="bulk-import-json" rows="4" placeholder="Paste the contents of a scheduled posts JSON file"></textarea></label>
+    <label>Post JSON file <input id="bulk-import-file" type="file" accept=".json,application/json"></label>
+    <label>Or paste post JSON <textarea id="bulk-import-json" rows="4" placeholder="Paste the contents of a scheduled posts JSON file"></textarea></label>
     <div class="form-actions">
       <button type="button" class="secondary-button" id="bulk-preview">Preview import</button>
       <button type="button" class="primary-button" id="bulk-save" disabled>Schedule posts</button>
@@ -345,7 +346,8 @@ function setupBulkImport() {
   const invalidate = () => { prepared = null; save.disabled = true; list.replaceChildren(); result.textContent = ""; };
   trigger.addEventListener("click", () => { panel.hidden = !panel.hidden; });
   close.addEventListener("click", () => { panel.hidden = true; });
-  file.addEventListener("change", invalidate);\n  raw.addEventListener("input", invalidate);
+  file.addEventListener("change", invalidate);
+  raw.addEventListener("input", invalidate);
   const request = async (bulk, previewOnly) => {
     const response = await fetch(api, {method: "POST", credentials:"same-origin",
       headers: {"content-type":"application/json"}, body: JSON.stringify({bulk, preview:previewOnly})});
@@ -354,7 +356,8 @@ function setupBulkImport() {
   };
   preview.addEventListener("click", async () => {
     invalidate();
-    if (!file.files[0] && !raw.value.trim()) { result.textContent = "Select a JSON file or paste its contents first."; return; }\n    if (file.files[0] && raw.value.trim()) { result.textContent = "Choose only one source: file or pasted JSON."; return; }
+    if (!file.files[0] && !raw.value.trim()) { result.textContent = "Select a JSON file or paste its contents first."; return; }
+    if (file.files[0] && raw.value.trim()) { result.textContent = "Choose only one source: file or pasted JSON."; return; }
     preview.disabled = true;
     file.disabled = true;
     result.textContent = "Checking existing posts…";
