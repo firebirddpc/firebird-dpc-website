@@ -52,7 +52,7 @@ export async function handler(e) {
 <body class="site-interior">
   <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-header__logo" href="/" aria-label="Firebird Direct Primary Care home"><img src="/images/firebird-logo-rectangle-rising.png" alt="Firebird Direct Primary Care - Rising Above Traditional Medicine" width="1424" height="745"></a>
+    <a class="site-header__logo" href="/" aria-label="Firebird Direct Primary Care home"><img src="/images/firebird-logo-rectangle-rising-480.webp" srcset="/images/firebird-logo-rectangle-rising-320.webp 320w, /images/firebird-logo-rectangle-rising-480.webp 480w, /images/firebird-logo-rectangle-rising-800.webp 800w" sizes="(max-width: 479px) 180px, 230px" fetchpriority="high" alt="Firebird Direct Primary Care - Rising Above Traditional Medicine" width="1424" height="745"></a>
     <nav class="site-header__nav" aria-label="Primary navigation">
       <a href="/">Home</a><a href="/what-is-dpc">What Is DPC?</a><a href="/membership">Membership</a><a href="/services">Services</a><a href="/employers">Employers</a><a href="/about">Meet the Team</a><a href="/faq">FAQ</a><a href="/blog/" aria-current="page">Blog</a><a href="/contact">Contact</a>
     </nav>
