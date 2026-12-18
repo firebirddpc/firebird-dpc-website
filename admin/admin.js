@@ -330,7 +330,7 @@ function setupBulkImport() {
   panel.hidden = true;
   panel.innerHTML = `<h2>Import scheduled posts</h2>
     <p>Select a JSON file containing future posts. Preview checks URLs and dates without saving. Exact existing posts are skipped; conflicts stop the import. Only scheduled posts are accepted.</p>
-    <label>Post JSON file <input id="bulk-import-file" type="file" accept=".json,application/json"></label>
+    <label>Post JSON file <input id="bulk-import-file" type="file" accept=".json,application/json"></label>\n    <label>Or paste post JSON <textarea id="bulk-import-json" rows="4" placeholder="Paste the contents of a scheduled posts JSON file"></textarea></label>
     <div class="form-actions">
       <button type="button" class="secondary-button" id="bulk-preview">Preview import</button>
       <button type="button" class="primary-button" id="bulk-save" disabled>Schedule posts</button>
@@ -339,13 +339,13 @@ function setupBulkImport() {
     <p id="bulk-result" class="save-message" role="status" aria-live="polite"></p>
     <ol id="bulk-list"></ol>`;
   document.querySelector("#editor-app .editor-toolbar").after(panel);
-  const file = $("#bulk-import-file"), preview = $("#bulk-preview"), save = $("#bulk-save"),
+  const file = $("#bulk-import-file"), raw = $("#bulk-import-json"), preview = $("#bulk-preview"), save = $("#bulk-save"),
     close = $("#bulk-close"), result = $("#bulk-result"), list = $("#bulk-list");
   let prepared = null;
   const invalidate = () => { prepared = null; save.disabled = true; list.replaceChildren(); result.textContent = ""; };
   trigger.addEventListener("click", () => { panel.hidden = !panel.hidden; });
   close.addEventListener("click", () => { panel.hidden = true; });
-  file.addEventListener("change", invalidate);
+  file.addEventListener("change", invalidate);\n  raw.addEventListener("input", invalidate);
   const request = async (bulk, previewOnly) => {
     const response = await fetch(api, {method: "POST", credentials:"same-origin",
       headers: {"content-type":"application/json"}, body: JSON.stringify({bulk, preview:previewOnly})});
@@ -354,12 +354,12 @@ function setupBulkImport() {
   };
   preview.addEventListener("click", async () => {
     invalidate();
-    if (!file.files[0]) { result.textContent = "Select a JSON file first."; return; }
+    if (!file.files[0] && !raw.value.trim()) { result.textContent = "Select a JSON file or paste its contents first."; return; }\n    if (file.files[0] && raw.value.trim()) { result.textContent = "Choose only one source: file or pasted JSON."; return; }
     preview.disabled = true;
     file.disabled = true;
     result.textContent = "Checking existing posts…";
     try {
-      const parsed = JSON.parse(await file.files[0].text());
+      const parsed = JSON.parse(file.files[0] ? await file.files[0].text() : raw.value);
       if (!Array.isArray(parsed)) throw new Error("Expected an array of posts.");
       const rows = parsed.map(p => ({
         title:p.title, slug:p.slug, description:p.summary ?? p.description,
@@ -378,12 +378,12 @@ function setupBulkImport() {
       result.textContent = "Preview: " + response.create + " new scheduled posts; " + response.skip + " already present. Nothing saved.";
       save.disabled = response.create === 0;
     } catch (error) { result.textContent = error.message; }
-    finally { preview.disabled = false; file.disabled = false; }
+    finally { preview.disabled = false; file.disabled = raw.disabled = false; }
   });
   save.addEventListener("click", async () => {
     if (!prepared) return;
     const rows = prepared;
-    save.disabled = preview.disabled = file.disabled = close.disabled = true;
+    save.disabled = preview.disabled = file.disabled = raw.disabled = close.disabled = true;
     result.textContent = "Scheduling " + rows.length + " posts. Please keep this page open…";
     try {
       const response = await request(rows, false);
@@ -394,7 +394,7 @@ function setupBulkImport() {
     } catch (error) {
       result.textContent = "Import stopped: " + error.message + " Preview the same file again to safely resume; already saved posts will be skipped.";
       prepared = null;
-    } finally { preview.disabled = file.disabled = close.disabled = false; }
+    } finally { preview.disabled = file.disabled = raw.disabled = close.disabled = false; }
   });
 }
 setupBulkImport();
