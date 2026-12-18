@@ -314,3 +314,87 @@ if (authToken) {
     $("#loading").innerHTML = `<p>${error.message}</p>`;
   });
 }
+
+/* Private editor-only batch scheduling. A preview never writes posts. */
+function setupBulkImport() {
+  const toolbar = document.querySelector("#editor-app .toolbar-actions");
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "secondary-button";
+  trigger.id = "bulk-import-button";
+  trigger.textContent = "Import scheduled posts";
+  toolbar.prepend(trigger);
+  const panel = document.createElement("section");
+  panel.className = "panel stack-form";
+  panel.id = "bulk-import-panel";
+  panel.hidden = true;
+  panel.innerHTML = `<h2>Import scheduled posts</h2>
+    <p>Select a JSON file containing future posts. Preview checks URLs and dates without saving. Exact existing posts are skipped; conflicts stop the import. Only scheduled posts are accepted.</p>
+    <label>Post JSON file <input id="bulk-import-file" type="file" accept=".json,application/json"></label>
+    <div class="form-actions">
+      <button type="button" class="secondary-button" id="bulk-preview">Preview import</button>
+      <button type="button" class="primary-button" id="bulk-save" disabled>Schedule posts</button>
+      <button type="button" class="secondary-button" id="bulk-close">Close</button>
+    </div>
+    <p id="bulk-result" class="save-message" role="status" aria-live="polite"></p>
+    <ol id="bulk-list"></ol>`;
+  document.querySelector("#editor-app .editor-toolbar").after(panel);
+  const file = $("#bulk-import-file"), preview = $("#bulk-preview"), save = $("#bulk-save"),
+    close = $("#bulk-close"), result = $("#bulk-result"), list = $("#bulk-list");
+  let prepared = null;
+  const invalidate = () => { prepared = null; save.disabled = true; list.replaceChildren(); result.textContent = ""; };
+  trigger.addEventListener("click", () => { panel.hidden = !panel.hidden; });
+  close.addEventListener("click", () => { panel.hidden = true; });
+  file.addEventListener("change", invalidate);
+  const request = async (bulk, previewOnly) => {
+    const response = await fetch(api, {method: "POST", credentials:"same-origin",
+      headers: {"content-type":"application/json"}, body: JSON.stringify({bulk, preview:previewOnly})});
+    if (!response.ok) throw new Error(await response.text());
+    return response.json();
+  };
+  preview.addEventListener("click", async () => {
+    invalidate();
+    if (!file.files[0]) { result.textContent = "Select a JSON file first."; return; }
+    preview.disabled = true;
+    file.disabled = true;
+    result.textContent = "Checking existing posts…";
+    try {
+      const parsed = JSON.parse(await file.files[0].text());
+      if (!Array.isArray(parsed)) throw new Error("Expected an array of posts.");
+      const rows = parsed.map(p => ({
+        title:p.title, slug:p.slug, description:p.summary ?? p.description,
+        author:p.author, date:p.date ?? (p.publish_date + "T" + p.publish_time + ":00"),
+        status:String(p.status || "").toLowerCase(),
+        featuredImage:p.featured_image ?? p.featuredImage ?? "", imageAlt:p.featured_image_description ?? p.imageAlt ?? "",
+        body:p.article ?? p.body
+      }));
+      const response = await request(rows, true);
+      prepared = rows;
+      for (const row of response.posts) {
+        const li = document.createElement("li");
+        li.textContent = row.title + " — " + new Date(row.date).toLocaleString("en-US", { timeZone:"America/New_York", dateStyle:"medium", timeStyle:"short" }) + " ET — " + row.action;
+        list.append(li);
+      }
+      result.textContent = "Preview: " + response.create + " new scheduled posts; " + response.skip + " already present. Nothing saved.";
+      save.disabled = response.create === 0;
+    } catch (error) { result.textContent = error.message; }
+    finally { preview.disabled = false; file.disabled = false; }
+  });
+  save.addEventListener("click", async () => {
+    if (!prepared) return;
+    const rows = prepared;
+    save.disabled = preview.disabled = file.disabled = close.disabled = true;
+    result.textContent = "Scheduling " + rows.length + " posts. Please keep this page open…";
+    try {
+      const response = await request(rows, false);
+      result.textContent = "Scheduled: " + response.created + " new posts; " + response.skipped + " exact existing posts. Refreshing list…";
+      await loadPosts();
+      result.textContent = "Import complete: " + response.created + " new posts scheduled; " + response.skipped + " exact existing posts skipped.";
+      prepared = null;
+    } catch (error) {
+      result.textContent = "Import stopped: " + error.message + " Preview the same file again to safely resume; already saved posts will be skipped.";
+      prepared = null;
+    } finally { preview.disabled = file.disabled = close.disabled = false; }
+  });
+}
+setupBulkImport();
